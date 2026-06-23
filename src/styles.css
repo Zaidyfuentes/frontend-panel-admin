@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+body, * {
+  font-family: 'Sora', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* ── Tokens de color institucionales SENA ─────────────────── */
+:root {
+  --sena-verde: #39A900;
+  --sena-verde-oscuro: #007832;
+  --sena-azul-oscuro: #00304D;
+  --sena-violeta: #71277A;
+  --sena-amarillo: #FDC300;
+}
