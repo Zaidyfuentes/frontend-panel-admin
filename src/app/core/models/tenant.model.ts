@@ -10,12 +10,6 @@ export interface Tenant {
   slug: string;
   dominio: string;
   estado: EstadoTenant;
-  erpDbName: string;
-  erpDbHost: string | null;
-  erpDbPort: number;
-  epsasDbName: string;
-  epsasDbHost: string | null;
-  epsasDbPort: number;
   creadoEn: string; // ISO timestamp
   actualizadoEn: string; // ISO timestamp
 }
@@ -26,12 +20,6 @@ export interface CreateTenantDto {
   slug: string;
   dominio: string;
   estado?: EstadoTenant;
-  erpDbName: string;
-  erpDbHost?: string | null;
-  erpDbPort?: number;
-  epsasDbName: string;
-  epsasDbHost?: string | null;
-  epsasDbPort?: number;
 }
 
 /** Payload para actualizar un tenant (PATCH /api/admin/tenants/:id) */

@@ -43,72 +43,65 @@ import { AuthService } from '../../../core/auth/auth.service';
           </a>
         </div>
 
+        <!-- Gestión de Centros -->
         <div>
           @if (open) {
-            <p class="nav-section-label">Gestión</p>
+            <p class="nav-section-label">Gestión de Centros</p>
           }
 
-          <a
-            routerLink="/tenants"
-            routerLinkActive="nav-link-active"
-            class="nav-link"
-            [class.justify-center]="!open"
-          >
+          <a routerLink="/tenants" routerLinkActive="nav-link-active"
+            class="nav-link" [class.justify-center]="!open">
             <span class="flex-shrink-0" style="width:18px;height:18px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1" />
               </svg>
             </span>
-
-            @if (open) {
-              <span>Centros (Tenants)</span>
-            } @else {
-              <span class="nav-tooltip">Centros (Tenants)</span>
-            }
+            @if (open) { <span>Centros de Formación</span> } @else { <span class="nav-tooltip">Centros de Formación</span> }
           </a>
 
-          <a
-            routerLink="/root-users"
-            routerLinkActive="nav-link-active"
-            class="nav-link"
-            [class.justify-center]="!open"
-          >
+          <a routerLink="/root-users" routerLinkActive="nav-link-active"
+            class="nav-link" [class.justify-center]="!open">
             <span class="flex-shrink-0" style="width:18px;height:18px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
             </span>
-
-            @if (open) {
-              <span>Usuarios Root</span>
-            } @else {
-              <span class="nav-tooltip">Usuarios Root</span>
-            }
+            @if (open) { <span>Usuarios Root</span> } @else { <span class="nav-tooltip">Usuarios Root</span> }
           </a>
         </div>
 
+        <!-- Gestión de Dominios -->
+        <div>
+          @if (open) {
+            <p class="nav-section-label">Infraestructura</p>
+          }
+
+          <a routerLink="/dominios" routerLinkActive="nav-link-active"
+            class="nav-link" [class.justify-center]="!open">
+            <span class="flex-shrink-0" style="width:18px;height:18px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+              </svg>
+            </span>
+            @if (open) { <span>Gestión de Dominios</span> } @else { <span class="nav-tooltip">Dominios</span> }
+          </a>
+        </div>
+
+        <!-- Monitoreo -->
         <div>
           @if (open) {
             <p class="nav-section-label">Monitoreo</p>
           }
 
-          <a
-            routerLink="/audit-log"
-            routerLinkActive="nav-link-active"
-            class="nav-link"
-            [class.justify-center]="!open"
-          >
+          <a routerLink="/audit-log" routerLinkActive="nav-link-active"
+            class="nav-link" [class.justify-center]="!open">
             <span class="flex-shrink-0" style="width:18px;height:18px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 8h6m-6 4h6" />
               </svg>
             </span>
-
-            @if (open) {
-              <span>Registro de Auditoría</span>
-            } @else {
-              <span class="nav-tooltip">Registro de Auditoría</span>
-            }
+            @if (open) { <span>Auditoría Global</span> } @else { <span class="nav-tooltip">Auditoría Global</span> }
           </a>
         </div>
       </nav>

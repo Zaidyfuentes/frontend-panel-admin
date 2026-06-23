@@ -7,13 +7,12 @@ import { ToastService } from '../../../core/services/toast.service';
 import { Tenant } from '../../../core/models/tenant.model';
 import { AuditLog, ACCION_COLORES } from '../../../core/models/audit-log.model';
 import { BadgeEstadoComponent } from '../../../shared/components/badge-estado/badge-estado.component';
-import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
 
 @Component({
   selector: 'app-tenant-detail',
   standalone: true,
-  imports: [RouterLink, DatePipe, BadgeEstadoComponent, EmptyStateComponent, LoadingSpinnerComponent],
+  imports: [RouterLink, DatePipe, BadgeEstadoComponent, LoadingSpinnerComponent],
   template: `
     <div class="mb-6">
       <nav class="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
@@ -24,7 +23,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
     </div>
 
     @if (cargando()) {
-      <app-loading-spinner mensaje="Cargando tenant..." />
+      <app-loading-spinner mensaje="Cargando centro..." />
     } @else if (tenant(); as t) {
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
         <div class="flex items-center gap-3">
@@ -52,9 +51,9 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 gap-4">
         <!-- Datos generales -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden lg:col-span-2">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div class="px-5 py-3.5 border-b border-gray-100 font-semibold text-sm text-gray-800">
             Información general
           </div>
@@ -68,16 +67,6 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
               <p class="text-gray-700">{{ t.dominio }}</p>
             </div>
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">BD ERP</p>
-              <p class="text-gray-700">{{ t.erpDbName }}</p>
-              <p class="text-xs text-gray-400">{{ t.erpDbHost ?? 'host por defecto' }}:{{ t.erpDbPort }}</p>
-            </div>
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">BD EPSAS</p>
-              <p class="text-gray-700">{{ t.epsasDbName }}</p>
-              <p class="text-xs text-gray-400">{{ t.epsasDbHost ?? 'host por defecto' }}:{{ t.epsasDbPort }}</p>
-            </div>
-            <div>
               <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">Creado</p>
               <p class="text-gray-700">{{ t.creadoEn | date: 'medium' }}</p>
             </div>
@@ -85,45 +74,6 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
               <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">Actualizado</p>
               <p class="text-gray-700">{{ t.actualizadoEn | date: 'medium' }}</p>
             </div>
-          </div>
-        </div>
-
-        <!-- Conexión BD -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-          <div class="px-5 py-3.5 border-b border-gray-100 font-semibold text-sm text-gray-800">
-            Estado de conexión
-          </div>
-          <div class="p-5 space-y-3">
-            <button
-              type="button"
-              (click)="verificarConexion()"
-              [disabled]="verificando()"
-              class="w-full flex items-center justify-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-              style="background:#00304D;"
-            >
-              @if (verificando()) {
-                <svg class="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                  <circle cx="12" cy="12" r="10" stroke-opacity="0.3"/>
-                  <path d="M12 2a10 10 0 0 1 10 10" />
-                </svg>
-              }
-              {{ verificando() ? 'Verificando...' : 'Verificar conexión' }}
-            </button>
-
-            @if (estadoConexion(); as estado) {
-              <div class="flex items-center justify-between text-sm px-3 py-2 rounded-xl bg-gray-50">
-                <span class="text-gray-600">BD ERP</span>
-                <span [class]="estado.erpDb ? 'text-green-600 font-semibold' : 'text-red-500 font-semibold'">
-                  {{ estado.erpDb ? '✅ Conectada' : '❌ Sin conexión' }}
-                </span>
-              </div>
-              <div class="flex items-center justify-between text-sm px-3 py-2 rounded-xl bg-gray-50">
-                <span class="text-gray-600">BD EPSAS</span>
-                <span [class]="estado.epsasDb ? 'text-green-600 font-semibold' : 'text-red-500 font-semibold'">
-                  {{ estado.epsasDb ? '✅ Conectada' : '❌ Sin conexión' }}
-                </span>
-              </div>
-            }
           </div>
         </div>
       </div>
@@ -183,8 +133,6 @@ export class TenantDetailComponent {
   readonly cargando = signal(true);
   readonly tenant = signal<Tenant | null>(null);
   readonly logs = signal<AuditLog[]>([]);
-  readonly estadoConexion = signal<{ erpDb: boolean; epsasDb: boolean } | null>(null);
-  readonly verificando = signal(false);
   readonly actualizandoEstado = signal(false);
 
   constructor() {
@@ -208,28 +156,8 @@ export class TenantDetailComponent {
       },
       error: () => {
         this.cargando.set(false);
-        this.toastService.error('No se pudo cargar el tenant solicitado.');
+        this.toastService.error('No se pudo cargar el centro solicitado.');
         this.router.navigate(['/tenants']);
-      },
-    });
-  }
-
-  verificarConexion(): void {
-    const tenant = this.tenant();
-    if (!tenant) return;
-
-    this.verificando.set(true);
-    this.estadoConexion.set(null);
-
-    this.tenantService.verificarConexion(tenant.id).subscribe({
-      next: (estado) => {
-        this.estadoConexion.set(estado);
-        this.verificando.set(false);
-      },
-      error: () => {
-        this.estadoConexion.set({ erpDb: false, epsasDb: false });
-        this.verificando.set(false);
-        this.toastService.error('No se pudo verificar la conexión de las bases de datos.');
       },
     });
   }

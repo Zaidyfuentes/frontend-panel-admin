@@ -28,7 +28,7 @@ import { AuditLog, ACCION_COLORES } from '../../core/models/audit-log.model';
       <!-- Tarjetas de métricas -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-          <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Total Tenants</p>
+          <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Total Centros</p>
           <p class="text-2xl font-bold text-gray-900 mt-2">{{ tenants().length }}</p>
         </div>
 
@@ -90,15 +90,15 @@ import { AuditLog, ACCION_COLORES } from '../../core/models/audit-log.model';
           }
         </div>
 
-        <!-- Tenants inactivos -->
+        <!-- Centros inactivos -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div class="px-5 py-3.5 border-b border-gray-100">
-            <h2 class="font-semibold text-sm text-gray-800">Tenants inactivos</h2>
+            <h2 class="font-semibold text-sm text-gray-800">Centros inactivos</h2>
           </div>
 
           @if (tenantsInactivos().length === 0) {
             <div class="flex flex-col items-center justify-center py-10 text-gray-400">
-              <p class="text-sm">Todos los tenants están activos.</p>
+              <p class="text-sm">Todos los centros están activos.</p>
             </div>
           } @else {
             <ul class="divide-y divide-gray-50">

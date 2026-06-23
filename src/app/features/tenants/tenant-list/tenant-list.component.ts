@@ -18,7 +18,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       <div>
         <h1 class="text-xl font-bold text-gray-900">Centros de Formación</h1>
         <p class="text-sm text-gray-500 mt-1">
-          Administra los tenants del sistema. Cada uno tiene su propia base de datos ERP y EPSAS.
+          Administra los centros del sistema.
         </p>
       </div>
 
@@ -56,10 +56,10 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       </div>
 
       @if (cargando()) {
-        <app-loading-spinner mensaje="Cargando tenants..." />
+        <app-loading-spinner mensaje="Cargando centros..." />
       } @else if (tenantsFiltrados().length === 0) {
         <app-empty-state
-          [mensaje]="busqueda() ? 'No se encontraron tenants para &quot;' + busqueda() + '&quot;.' : 'Aún no hay tenants registrados. Crea el primero.'"
+          [mensaje]="busqueda() ? 'No se encontraron centros para &quot;' + busqueda() + '&quot;.' : 'Aún no hay centros registrados. Crea el primero.'"
         />
       } @else {
         <div class="overflow-x-auto">
@@ -69,8 +69,6 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
                 <th class="px-5 py-3 font-semibold">Nombre</th>
                 <th class="px-5 py-3 font-semibold">Slug</th>
                 <th class="px-5 py-3 font-semibold">Dominio</th>
-                <th class="px-5 py-3 font-semibold">BD ERP</th>
-                <th class="px-5 py-3 font-semibold">BD EPSAS</th>
                 <th class="px-5 py-3 font-semibold">Estado</th>
                 <th class="px-5 py-3 font-semibold text-right">Acciones</th>
               </tr>
@@ -83,8 +81,6 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
                     <code class="text-xs px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">{{ tenant.slug }}</code>
                   </td>
                   <td class="px-5 py-3 text-gray-500">{{ tenant.dominio }}</td>
-                  <td class="px-5 py-3 text-gray-500">{{ tenant.erpDbName }}</td>
-                  <td class="px-5 py-3 text-gray-500">{{ tenant.epsasDbName }}</td>
                   <td class="px-5 py-3">
                     <app-badge-estado [estado]="tenant.estado" />
                   </td>
@@ -124,7 +120,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
 
     <app-confirm-dialog
       [visible]="!!tenantAEliminar()"
-      titulo="Desactivar tenant"
+      titulo="Desactivar centro"
       [mensaje]="'¿Deseas desactivar &quot;' + (tenantAEliminar()?.nombre ?? '') + '&quot;? Su estado cambiará a inactivo (no se elimina de la base de datos).'"
       textoConfirmar="Desactivar"
       variante="danger"
@@ -168,7 +164,7 @@ export class TenantListComponent {
       },
       error: () => {
         this.cargando.set(false);
-        this.toastService.error('No se pudieron cargar los tenants.');
+        this.toastService.error('No se pudieron cargar los centros.');
       },
     });
   }
@@ -200,7 +196,7 @@ export class TenantListComponent {
         this.cargarTenants();
       },
       error: () => {
-        this.toastService.error('No se pudo desactivar el tenant.');
+        this.toastService.error('No se pudo desactivar el centro.');
         this.tenantAEliminar.set(null);
       },
     });

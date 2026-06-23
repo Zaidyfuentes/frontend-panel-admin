@@ -35,6 +35,11 @@ export const routes: Routes = [
           import('./features/audit-log/audit-log.routes').then((m) => m.AUDIT_LOG_ROUTES),
       },
       {
+        path: 'dominios',
+        loadChildren: () =>
+          import('./features/dominios/dominios.routes').then((m) => m.DOMINIOS_ROUTES),
+      },
+      {
         path: 'settings',
         loadComponent: () =>
           import('./features/settings/settings.component').then((m) => m.SettingsComponent),
